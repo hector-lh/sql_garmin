@@ -26,10 +26,16 @@ to compare perfomances over time.
 
 ## Functional Requirements
 
-In this section you should answer the following questions:
+-Add, update and remove records for players, seasons, schools, and games.
+-Track a player's history in the NAIA conference
+-Log individual player performance for each game
+-Query seasons totals for any player or team
+-Compare all time players and or by season
 
-* What should a user be able to do with your database?
-* What's beyond the scope of what a user should be able to do with your database?
+What is beyond the requirements scope
+-Get rael time data for games
+-Handle financial data such as scholarships
+-Manage user accounts
 
 ## Representation
 
