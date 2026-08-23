@@ -41,12 +41,83 @@ What is beyond the requirements scope
 
 ### Entities
 
-In this section you should answer the following questions:
+**Players:**
 
-* Which entities will you choose to represent in your database?
-* What attributes will those entities have?
-* Why did you choose the types you did?
-* Why did you choose the constraints you did?
+- `id` Identification for number for every player that ever played in the 
+NAIA men's soccer league. It will be a big int, the primary key and
+`AUTOINCREMENT`.
+- `first_name` is the first name of the player and is a string type.
+- `last_name` is the last name of the player and is a string type.
+- `home_country`is the country of the nationality of the player. It is a 
+string datatype of 3 characters. It follows the [ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)
+standard. 
+
+**Player_seasons:**
+
+- `id` Identification number and primary key for an specific season of one player.
+- `player_id` Foreign key that references the `players` table to identify
+an specific player.
+- `school_id` Foreign key that references the `schools` table to identify 
+the school the player was enrolled for that specic season.
+- `season_id` Foreign key that references the `seasons` table to identify
+what season this stats are from.
+- `position_id` Foreign key that references the `positions` table to
+associate the player with an specific position during that season.
+- `class_year` What year is the athlete associated with such as `FR` for
+freshman year, `SO` for sophmore, `JR` for junior, and `SR` for senior.
+- `jersey` What number the player used during that specific season.
+
+**Seasons:**
+
+- `id` The primary key to identify each season.
+- `season` A `str` data type with the structure semester_year such as 
+`Fall_2024`.
+
+**Positions:**
+
+- `id` The primary key to identidy each position.
+- `name` A str to identify every position of maximum 3 characters such as 
+`cb` for centerback or `cdm` for central defensive midfilder.
+
+**Player_Game_Stats:**
+
+- `id` Primary key to identify the stats for a game of an specific player.
+- `player_season_id` Foreign key that references the `player_season` table
+to identify the season and player that the game information belongs to.
+- `game_id` Foreign key that references the `games` table to identify the
+specific game that the stats are taken from.
+- `minutes` An integer data type with the ammount of minutes that a player played that game. Maximum 120 if he played the full game with over
+time.
+- `goals` The ammount of goals the player scored.
+- `assists` The ammount of assists the player provided.
+- `shots` The ammount of shots the played shot.
+- `yellow_card` Whether or not a player received a yellow card.
+- `red_card` Whether or not a player receive a red card.
+
+**Games:**
+
+- `id` Primary key to identify a game.
+- `season_id` Foreign key that the references the `seasons` table which
+tells in what season the game happened.
+- `home_school_id` Foreign key that references the `schools` table and 
+points to the id of the home school. 
+- `away_school_id` Foreign key that references the `schools` table and 
+points to the id of the away school.
+- `game_date` Date data type that indicates the day the game was played.
+- `home_goals` An integer with the ammount of goals the home school scored.
+- `away_goals` An integer with the ammount of goals the away school scored.
+
+**Schools:**
+
+- `id` Primary to identify the school.
+- `name` The official name of the school.
+- `conference_id` Foreign key that references the `conferences` table to 
+see what conference is the school part of.
+
+**Conferences:**
+
+- `id` Primary key to identify the conference.
+- `name` An sting data type with name of the conference such as `KCAC`.
 
 ### Relationships
 
