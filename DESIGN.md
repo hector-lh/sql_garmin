@@ -64,14 +64,15 @@ what season this stats are from.
 - `position_id` Foreign key that references the `positions` table to
 associate the player with an specific position during that season.
 - `class_year` What year is the athlete associated with such as `FR` for
-freshman year, `SO` for sophmore, `JR` for junior, and `SR` for senior.
+freshman year, `SO` for sophmore, `JR` for junior, and `SR` for senior. Any player that has
+played more than 3 years will be marked as a senior, even if they are super seniors.
 - `jersey` What number the player used during that specific season.
 
 **Seasons:**
 
 - `id` The primary key to identify each season.
 - `season` A `str` data type with the structure semester_year such as 
-`Fall_2024`.
+`fall_2024`.
 
 **Positions:**
 
@@ -109,8 +110,11 @@ points to the id of the away school.
 
 **Schools:**
 
-- `id` Primary to identify the school.
-- `name` The official name of the school.
+- `id` Primary to identify the school. There are around 240 active schools in the NAIA
+division. I used a SMALLINT instead of a TINYINT because there are some schools that not
+longer exist but they still need to have their records.
+- `name` The official name of the school. I used VARCHAR(50) to have enough space for the 
+names of some schools that are quite long (e.g. University of Health Sciences and Pharmacy in St. Louis[c]).
 - `conference_id` Foreign key that references the `conferences` table to 
 see what conference is the school part of.
 
