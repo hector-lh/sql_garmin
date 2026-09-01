@@ -153,7 +153,7 @@ for a specific season.
 
 ### Views
 
-`player_career_totals`: View to see the stats of a specific player thorught 
+- `player_career_totals`: View to see the stats of a specific player thorught 
 all his NAIA career.
 
 - `game_results`: Helps visualize the game results joining the school and 
@@ -162,7 +162,13 @@ than the ids.
 
 ## Limitations
 
-In this section you should answer the following questions:
-
-* What are the limitations of your design?
-* What might your database not be able to represent very well?
+- `class_year` is and ENUM of `FR/SO/JR/SR` only. NAIA has players with
+redshirt years or grad students. Especially post-COVID with the elegibility
+extensions. Those players will not be correctly identified. Any player with
+more than 3 years in University will be marked as SR. 
+- Schools that are part of a conference now might have been part of another
+conference in the past. This is specially problematic for all time 
+records.
+- The is no goalkeeper specific stats: `player_game_stats` does not have
+columns like `clean_sheet` or `saves`. So keepers cannot be compared with
+relevant stats for their position.
