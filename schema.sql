@@ -56,7 +56,7 @@ CREATE TABLE `player_seasons` (
     `player_id` INT UNSIGNED NOT NULL,
     `school_id` SMALLINT UNSIGNED NOT NULL,
     `season_id` TINYINT UNSIGNED NOT NULL,
-    `position_id`TINYINT UNSIGNED NOT NULL,
+    `position_id` TINYINT UNSIGNED NOT NULL,
     `class_year` ENUM('FR', 'SO', 'JR', 'SR') NOT NULL,
     `jersey` TINYINT UNSIGNED NOT NULL,
     PRIMARY KEY(`id`),
@@ -74,9 +74,52 @@ CREATE TABLE `player_game_stats` (
     `goals` TINYINT UNSIGNED NOT NULL,
     `assists` TINYINT UNSIGNED NOT NULL,
     `shots` TINYINT UNSIGNED NOT NULL,
-    `yellow_card` TINYINT UNSIGNED NOT NULL,
-    `red_card` TINYINT UNSIGNED NOT NULL,
+    `yellow_cards` TINYINT UNSIGNED NOT NULL,
+    `red_cards` TINYINT UNSIGNED NOT NULL,
     PRIMARY KEY(`id`),
     FOREIGN KEY(`player_season_id`) REFERENCES `player_seasons`(`id`),
     FOREIGN KEY(`game_id`) REFERENCES `games`(`id`)
 );
+
+-- Player's record for one season
+CREATE INDEX `season_player_index`
+    ON `player_seasons`(`player_id`, `season_id`);
+
+-- Season stats of one school
+CREATE INDEX `school_home_season_index`
+    ON `games`(`home_school_id`, `season_id`);
+CREATE INDEX `school_away_season_index`
+    ON `games`(`away_school_id`, `season_id`);
+
+-- Career totals, all seasons combined
+CREATE VIEW player_career_totals AS
+SELECT
+    p.id AS player_id,
+    p.first_name,
+    p.last_name,
+    COUNT(DISTINCT ps.id) AS seasons_played,
+    SUM(pgs.minutes) AS career_minutes,
+    SUM(pgs.goals) AS career_goals,
+    SUM(pgs.assists) AS career_assists,
+    SUM(pgs.shots) AS career_shots,
+    SUM(pgs.yellow_cards) AS career_yellow_cards,
+    SUM(pgs.red_cards) AS career_red_cards
+FROM players p
+JOIN player_seasons ps ON ps.player_id = p.id
+JOIN player_game_stats pgs ON pgs.player_season_id = ps.id
+GROUP BY p.id, p.first_name, p.last_name;
+
+-- Readable game results
+CREATE VIEW game_results AS 
+SELECT
+    g.id AS game_id,
+    s.season,
+    g.game_date,
+    hs.name AS home_school,
+    aw.name AS away_school,
+    g.home_goals,
+    g.away_goals
+FROM games g
+JOIN seasons s ON s.id = g.season_id
+JOIN schools hs ON hs.id = g.home_school_id
+JOIN schools aw ON aw.id = g.away_school_id;

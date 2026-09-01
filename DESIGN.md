@@ -129,21 +129,36 @@ see what conference is the school part of.
 
 
 **Descriptions:**
-- There can be only one position for the season of one player
-- A player season takes the data of all the games in one season (fall_2024)
-- One player season relates to only one player
-- A player games are related to only one game
-- Each game belongs to a unique season
-- A school have many game and is afiliated to only one conference
-- One player can have cero or many seasons
-- Each player_game_stats store the data from a game for each player that participated in it
-- A season is associated with multiple games and each game have info from the home and the away team respectively
+- There can be only one position for the season of one player.
+- A player season takes the data of all the games in one season (fall_2024).
+- One player season relates to only one player.
+- A player games are related to only one game.
+- Each game belongs to a unique season.
+- A school have many game and is afiliated to only one conference.
+- One player can have cero or many seasons.
+- Each player_game_stats store the data from a game for each player that participated in it.
+- A season is associated with multiple games and each game have info from the home and the away team respectively.
 
 ## Optimizations
 
-In this section you should answer the following questions:
+### Indexes
 
-* Which optimizations (e.g., indexes, views) did you create? Why?
+- `season_player_index`: This index help look for the record of one player 
+for a specific season.
+- Indexes to search for the record of a school in a specific season:
+    - `school_home_season_index`: Index for when the school plays home in a 
+    specific season.
+    - `school_away_season_index`: Index fot when the school plays away in a 
+    specific season.
+
+### Views
+
+`player_career_totals`: View to see the stats of a specific player thorught 
+all his NAIA career.
+
+- `game_results`: Helps visualize the game results joining the school and 
+seasons tables to the games tables, in order to display the strings rather 
+than the ids. 
 
 ## Limitations
 
