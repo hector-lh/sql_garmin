@@ -2,7 +2,7 @@
 
 By Hector Lopez
 
-Video overview: <URL HERE>
+Video overview: <https://youtu.be/UDwdz8znulc>
 
 ## Scope
 
